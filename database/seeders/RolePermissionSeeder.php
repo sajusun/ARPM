@@ -27,26 +27,26 @@ class RolePermissionSeeder extends Seeder
         $guest = Role::firstOrCreate(['name' => 'guest']);
 
         Admin::firstOrCreate(
-            ['email' => 'admin123@gmail.com'],
+            ['email' => 'admin@gmail.com'],
             [
                 'name' => 'default admin',
-                'password' => Hash::make('admin123'),
+                'password' => Hash::make('admin'),
                 'role_id' => $admin->id,
             ]
         );
         Admin::firstOrCreate(
-            ['email' => 'superadmin123@gmail.com'],
+            ['email' => 'superadmin@gmail.com'],
             [
                 'name' => 'default super admin',
-                'password' => Hash::make('admin123'),
+                'password' => Hash::make('superadmin'),
                 'role_id' => $superAdmin->id,
             ]
         );
         Admin::firstOrCreate(
-            ['email' => 'moderator123@gmail.com'],
+            ['email' => 'moderator@gmail.com'],
             [
                 'name' => 'default moderator',
-                'password' => Hash::make('admin123'),
+                'password' => Hash::make('modaretor'),
                 'role_id' => $moderator->id,
             ]
         );

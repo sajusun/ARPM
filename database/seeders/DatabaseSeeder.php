@@ -18,10 +18,11 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->create(
             [
-                'email' => 'admin123@gmail.com',
+                'email' => 'admin@gmail.com',
                 'name' => 'test user',
-                'password' => Hash::make('admin123'),
-            ]);
+                'password' => Hash::make('admin'),
+            ]
+        );
         Project::firstOrCreate(
             [
                 'name' => 'Admin Role And Permission Management',
@@ -30,9 +31,13 @@ class DatabaseSeeder extends Seeder
                 'tags' => 'admin panel, role, permission, management',
                 'version' => '1.0.0',
                 'author' => 'Sakhawat Hossain',
-                'url' => 'site url',
-            ]);
+                'url' => route('dashboard'),
+            ]
+        );
+        $this->call([
+        RolePermissionSeeder::class,
 
+        ]);
 
     }
 }

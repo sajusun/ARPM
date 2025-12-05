@@ -8,6 +8,8 @@ use App\Models\Admin;
 use App\Models\Permission;
 use App\Models\Role;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
 
 class RolePermissionController extends Controller
 {
@@ -44,6 +46,9 @@ class RolePermissionController extends Controller
         ]);
 
         $user = Admin::findOrFail($id);
+         if ($user->id == Auth::guard('admin')->id()) {
+            return redirect()->back()->with('role', 'You can\'t update yourself.');
+        }
         $user->role_id = $request->role_id;
         $user->save();
 
